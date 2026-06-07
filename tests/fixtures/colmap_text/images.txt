@@ -1,0 +1,7 @@
+# Image list with two lines of data per image.
+1 1 0 0 0 0 0 0 1 frame_000001.jpg
+
+2 1 0 0 0 1 0 0 1 frame_000002.jpg
+
+3 1 0 0 0 2 0 0 1 frame_000003.jpg
+

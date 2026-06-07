@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+web/public/supersplat/
+storage/tours/*/work/
+storage/tours/*/training/
+storage/tours/*/export/
+data/input/*
+!data/input/.gitkeep
+!storage/tours/.gitkeep

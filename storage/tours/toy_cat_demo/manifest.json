@@ -1,0 +1,20 @@
+{
+  "id": "toy_cat_demo",
+  "title": "Toy Cat Demo",
+  "status": "ready",
+  "created_at": "2026-06-07T20:43:58Z",
+  "source": {
+    "type": "downloaded_sog",
+    "path": "https://developer.playcanvas.com/assets/toy-cat.sog"
+  },
+  "assets": {
+    "scene": "scene.sog",
+    "settings": "settings.json"
+  },
+  "metrics": {
+    "frames": 0,
+    "registered_frames": 0,
+    "sparse_points": 0,
+    "gaussians": 23261
+  }
+}
