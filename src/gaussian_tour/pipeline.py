@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .colmap import make_colmap_paths, parse_colmap_text_counts, run_colmap
 from .convert import convert_ply_to_sog, count_gaussians_from_ply
+from .env import collect_build_tool_checks, format_env_report, required_failures
 from .ffmpeg import extract_frames
 from .manifest import build_manifest, write_manifest
 from .models import BuildConfig, TourMetrics
@@ -42,6 +43,7 @@ class TourBuilder:
         tour_dir.mkdir(parents=True, exist_ok=True)
         metrics = TourMetrics()
         try:
+            ensure_build_tools_available(config)
             frames = extract_frames(
                 config.video,
                 frames_dir,
@@ -118,6 +120,20 @@ def validate_config(config: BuildConfig) -> None:
         raise FileNotFoundError(config.video)
     if "/" in config.tour_id or "\\" in config.tour_id or not config.tour_id.strip():
         raise ValueError("--tour-id must be a simple directory name")
+
+
+def ensure_build_tools_available(config: BuildConfig) -> None:
+    if config.dry_run:
+        return
+
+    checks = collect_build_tool_checks()
+    if not required_failures(checks):
+        return
+
+    raise RuntimeError(
+        "Missing required build tools for gaussian-tour build:\n"
+        f"{format_env_report(checks)}"
+    )
 
 
 def create_dry_run_frames(frames_dir: Path, *, count: int) -> list[Path]:

@@ -26,14 +26,22 @@ class CommandRunner:
         if dry_run:
             return CommandResult(command=command, returncode=0, stdout="", stderr="")
 
-        completed = subprocess.run(
-            command,
-            cwd=cwd,
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
+        try:
+            completed = subprocess.run(
+                command,
+                cwd=cwd,
+                check=False,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+        except FileNotFoundError as exc:
+            result = CommandResult(
+                command=command,
+                returncode=127,
+                stderr=f"Executable not found: {command[0]}",
+            )
+            raise CommandError(result) from exc
         result = CommandResult(
             command=command,
             returncode=completed.returncode,

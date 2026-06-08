@@ -1,0 +1,26 @@
+services:
+  gaussian-tour:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gaussian-tour:local
+    gpus: all
+    ipc: host
+    shm_size: 8gb
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./src:/workspace/src:ro
+      - ./storage:/workspace/storage
+      - ./data:/workspace/data
+      - ${HOST_NODE_DIR:-/home/artem216/.nvm/versions/node/v22.22.1}:/host-node:ro
+      - gaussian-tour-cache:/root/.cache
+      - gaussian-tour-npm-cache:/root/.npm
+    ports:
+      - "8000:8000"
+
+volumes:
+  gaussian-tour-cache:
+  gaussian-tour-npm-cache:

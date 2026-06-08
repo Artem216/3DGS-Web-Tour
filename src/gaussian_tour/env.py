@@ -45,18 +45,28 @@ def python_package_check(name: str, *, required: bool = False) -> EnvCheck:
 
 def collect_env_checks() -> list[EnvCheck]:
     return [
-        executable_check("uv"),
+        executable_check("uv", required=False),
         executable_check("ffmpeg"),
         executable_check("colmap"),
         executable_check("node"),
         executable_check("npm"),
         executable_check("npx"),
-        executable_check("cmake"),
-        executable_check("nvcc"),
+        executable_check("cmake", required=False),
+        executable_check("nvcc", required=False),
         executable_check("nvidia-smi"),
         executable_check("ns-train"),
         executable_check("ns-export"),
         python_package_check("gsplat", required=False),
+    ]
+
+
+def collect_build_tool_checks() -> list[EnvCheck]:
+    return [
+        executable_check("ffmpeg"),
+        executable_check("colmap"),
+        executable_check("ns-train"),
+        executable_check("ns-export"),
+        executable_check("npx"),
     ]
 
 

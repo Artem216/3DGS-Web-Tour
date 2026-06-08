@@ -63,6 +63,51 @@ For a small training smoke test, start with fewer frames:
 uv run gaussian-tour build --video data/input/room.mp4 --tour-id room_smoke --fps 1 --max-frames 80 --preset smoke
 ```
 
+## Docker GPU Pipeline
+
+The easiest way to avoid local COLMAP/Nerfstudio/CUDA setup is to run the pipeline in Docker.
+The root `Dockerfile` uses the official Nerfstudio GPU image for `colmap`, `ns-train`, and
+`ns-export`, then runs this project's CLI from `src/`.
+
+Requirements:
+
+- Docker Compose v2.
+- A local Node/npm installation for `.ply` to `.sog` conversion. The compose file mounts
+  `/home/artem216/.nvm/versions/node/v22.22.1` by default; override it with `HOST_NODE_DIR`
+  if your Node path changes.
+- NVIDIA GPU support in Docker. Check it with:
+
+```bash
+docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi
+```
+
+Build the image:
+
+```bash
+docker compose build gaussian-tour
+```
+
+Check tools inside the container:
+
+```bash
+./scripts/gaussian-tour-docker validate-env
+```
+
+Build a tour from the video in `storage/tours/test_video/`:
+
+```bash
+./scripts/gaussian-tour-docker build \
+  --video storage/tours/test_video/IMG_0337.MOV \
+  --tour-id test_video_smoke \
+  --fps 1 \
+  --max-frames 80 \
+  --preset smoke \
+  --overwrite
+```
+
+The container mounts local `storage/` and `data/`, so outputs appear on the host under
+`storage/tours/<tour_id>/`.
+
 Serve the API and built frontend:
 
 ```bash

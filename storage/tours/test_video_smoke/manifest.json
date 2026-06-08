@@ -1,0 +1,21 @@
+{
+  "id": "test_video_smoke",
+  "title": "Test Video Smoke",
+  "status": "ready",
+  "created_at": "2026-06-08T18:43:59.051081+00:00",
+  "source": {
+    "type": "video",
+    "path": "storage/tours/test_video/IMG_0337.MOV"
+  },
+  "assets": {
+    "scene": "scene.sog",
+    "settings": "settings.json",
+    "poster": "poster.jpg"
+  },
+  "metrics": {
+    "frames": 80,
+    "registered_frames": 80,
+    "sparse_points": 34630,
+    "gaussians": 34611
+  }
+}

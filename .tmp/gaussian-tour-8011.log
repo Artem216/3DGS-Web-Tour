@@ -1,0 +1,21 @@
+INFO:     Started server process [167514]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37038 - "GET /api/tours HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39400 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39408 - "HEAD /tours/test_video_smoke/scene.sog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35080 - "GET /assets/index-BFl4-LZA.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET /assets/index-C6EYF_f3.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET /api/tours HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET /supersplat/index.html?content=%2Ftours%2Ftest_video_smoke%2Fscene.sog&settings=%2Ftours%2Ftest_video_smoke%2Fsettings.json&poster=%2Ftours%2Ftest_video_smoke%2Fposter.jpg&nonce=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35080 - "GET /tours/test_video_smoke/settings.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET /supersplat/index.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35080 - "GET /tours/test_video_smoke/poster.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35076 - "GET /tours/test_video_smoke/scene.sog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35084 - "GET /supersplat/index.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35084 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46890 - "GET /supersplat/index.html?content=%2Ftours%2Ftoy_cat_demo%2Fscene.sog&settings=%2Ftours%2Ftoy_cat_demo%2Fsettings.json&nonce=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46896 - "GET /tours/toy_cat_demo/settings.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46896 - "GET /tours/toy_cat_demo/scene.sog HTTP/1.1" 200 OK

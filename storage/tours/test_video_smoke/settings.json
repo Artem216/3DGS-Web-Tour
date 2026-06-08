@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "tonemapping": "neutral",
+  "highPrecisionRendering": false,
+  "background": {
+    "color": [
+      0.02,
+      0.025,
+      0.03
+    ]
+  },
+  "postEffectSettings": {
+    "sharpness": {
+      "enabled": true,
+      "amount": 0.15
+    },
+    "bloom": {
+      "enabled": false,
+      "intensity": 1,
+      "blurLevel": 2
+    },
+    "grading": {
+      "enabled": false,
+      "brightness": 0,
+      "contrast": 1,
+      "saturation": 1,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "vignette": {
+      "enabled": false,
+      "intensity": 0.5,
+      "inner": 0.3,
+      "outer": 0.75,
+      "curvature": 1
+    },
+    "fringing": {
+      "enabled": false,
+      "intensity": 0.5
+    }
+  },
+  "animTracks": [],
+  "cameras": [
+    {
+      "initial": {
+        "position": [
+          -5.0941,
+          0.1115,
+          -2.0688
+        ],
+        "target": [
+          -0.0645,
+          -0.027,
+          0.1541
+        ],
+        "fov": 60
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "position": [
+        -5.0941,
+        0.1115,
+        -2.0688
+      ],
+      "title": "Waypoint 1",
+      "text": "Test Video Smoke",
+      "camera": {
+        "initial": {
+          "position": [
+            -5.0941,
+            0.1115,
+            -2.0688
+          ],
+          "target": [
+            -0.0645,
+            -0.027,
+            0.1541
+          ],
+          "fov": 60
+        }
+      }
+    },
+    {
+      "position": [
+        -0.6781,
+        0.0797,
+        -2.2666
+      ],
+      "title": "Waypoint 2",
+      "text": "Test Video Smoke",
+      "camera": {
+        "initial": {
+          "position": [
+            -0.6781,
+            0.0797,
+            -2.2666
+          ],
+          "target": [
+            -0.0645,
+            -0.027,
+            0.1541
+          ],
+          "fov": 60
+        }
+      }
+    },
+    {
+      "position": [
+        1.0161,
+        1.0653,
+        -1.9892
+      ],
+      "title": "Waypoint 3",
+      "text": "Test Video Smoke",
+      "camera": {
+        "initial": {
+          "position": [
+            1.0161,
+            1.0653,
+            -1.9892
+          ],
+          "target": [
+            -0.0645,
+            -0.027,
+            0.1541
+          ],
+          "fov": 60
+        }
+      }
+    },
+    {
+      "position": [
+        1.5493,
+        0.0326,
+        -3.666
+      ],
+      "title": "Waypoint 4",
+      "text": "Test Video Smoke",
+      "camera": {
+        "initial": {
+          "position": [
+            1.5493,
+            0.0326,
+            -3.666
+          ],
+          "target": [
+            -0.0645,
+            -0.027,
+            0.1541
+          ],
+          "fov": 60
+        }
+      }
+    },
+    {
+      "position": [
+        -2.0237,
+        -0.3468,
+        -0.3884
+      ],
+      "title": "Waypoint 5",
+      "text": "Test Video Smoke",
+      "camera": {
+        "initial": {
+          "position": [
+            -2.0237,
+            -0.3468,
+            -0.3884
+          ],
+          "target": [
+            -0.0645,
+            -0.027,
+            0.1541
+          ],
+          "fov": 60
+        }
+      }
+    }
+  ],
+  "startMode": "default"
+}

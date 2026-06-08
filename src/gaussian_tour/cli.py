@@ -8,7 +8,6 @@ from pathlib import Path
 from .env import collect_env_checks, env_report_json, format_env_report, required_failures
 from .models import BuildConfig
 from .pipeline import TourBuilder
-from .server import run_server
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,12 +73,18 @@ def build_command(args: argparse.Namespace) -> int:
         overwrite=args.overwrite,
         dry_run=args.dry_run,
     )
-    manifest = TourBuilder().build(config)
+    try:
+        manifest = TourBuilder().build(config)
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(manifest, indent=2))
     return 0
 
 
 def serve_command(args: argparse.Namespace) -> int:
+    from .server import run_server
+
     run_server(
         host=args.host,
         port=args.port,
